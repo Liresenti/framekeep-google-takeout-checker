@@ -1,6 +1,6 @@
 # Framekeep · Google Takeout checker for Google Photos
 
-[简体中文](README.zh-CN.md) · [Download Framekeep.html](https://github.com/Liresenti/framekeep-google-takeout-checker/releases/latest/download/Framekeep.html) · [All releases](https://github.com/Liresenti/framekeep-google-takeout-checker/releases)
+[Google Photos backup guide](https://liresenti.github.io/framekeep-google-takeout-checker/) · [简体中文](README.zh-CN.md) · [Download Framekeep.html](https://github.com/Liresenti/framekeep-google-takeout-checker/releases/latest/download/Framekeep.html) · [All releases](https://github.com/Liresenti/framekeep-google-takeout-checker/releases)
 
 Moved Google Photos to a hard drive or NAS? **Compare the original Google Takeout ZIPs with your new folder and extract only the photos and videos you choose.** Framekeep reads the archives directly, so you can check a migration without unpacking the entire export first.
 
@@ -8,7 +8,7 @@ One offline HTML file for desktop Chrome or Edge. No account, server, analytics 
 
 ## Try it in a minute
 
-1. [Download the HTML file](https://github.com/Liresenti/framekeep-google-takeout-checker/raw/refs/heads/main/outputs/Framekeep.html) and open it locally in desktop Chrome or Edge. You can disconnect from the internet.
+1. [Download the HTML file](https://github.com/Liresenti/framekeep-google-takeout-checker/releases/latest/download/Framekeep.html) and open it locally in desktop Chrome or Edge. You can disconnect from the internet.
 2. Click **Try a sample library**. Two synthetic ZIPs contain nine media entries, including a duplicate.
 3. Click **Unmatched** → **Export originals**. Open the new ZIP to find `Window.jpg` and `Film.jfif` from separate archives, a candidate JSON sidecar and a manifest. No personal files are needed.
 

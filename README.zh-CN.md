@@ -1,6 +1,6 @@
 # 归帧 Framekeep · Google 相册迁移核验工具
 
-[English](README.md) · [下载离线版](https://github.com/Liresenti/framekeep-google-takeout-checker/releases/latest/download/Framekeep.html) · [所有版本](https://github.com/Liresenti/framekeep-google-takeout-checker/releases)
+[中文使用指南](https://liresenti.github.io/framekeep-google-takeout-checker/zh/) · [English](README.md) · [下载离线版](https://github.com/Liresenti/framekeep-google-takeout-checker/releases/latest/download/Framekeep.html) · [所有版本](https://github.com/Liresenti/framekeep-google-takeout-checker/releases)
 
 把 Google 相册搬到硬盘或 NAS 后，怎样确认哪些照片没搬过去？归帧可以直接比对 **Google Takeout 原始 ZIP 和迁移后的文件夹**，把需要补迁的照片、视频从多个压缩包里单独取出来。无需先将整批 ZIP 解压到磁盘。
 
@@ -8,7 +8,7 @@
 
 ## 用示例图库试一次
 
-1. [直接下载 HTML](https://github.com/Liresenti/framekeep-google-takeout-checker/raw/refs/heads/main/outputs/Framekeep.html)，在本机打开，点 **Try a sample library**。
+1. [直接下载 HTML](https://github.com/Liresenti/framekeep-google-takeout-checker/releases/latest/download/Framekeep.html)，在本机打开，点 **Try a sample library**。
 2. 两份模拟 ZIP 中有 9 份媒体，去重后剩 8 份。其中 4 份字节完全相同，2 份未匹配，2 份需复核。
 3. 点 **Unmatched** 查看未匹配项，点 **Export originals** 导出补迁包。打开新 ZIP 能看到来自不同压缩包的两个原件、一份候选 JSON 和一份清单。
 
