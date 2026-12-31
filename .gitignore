@@ -1,0 +1,11 @@
+work/node_modules/
+work/fixtures/
+work/*.png
+work/demo.*
+work/rescue.zip
+output/
+.DS_Store
+outputs/*
+!outputs/Framekeep.html
+!outputs/Sample-report.png
+work/share.mjs

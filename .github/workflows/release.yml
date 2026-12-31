@@ -1,0 +1,22 @@
+name: Publish offline HTML
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package the reviewed standalone file
+        run: |
+          cd outputs
+          zip -Xj Framekeep.zip Framekeep.html ../LICENSE ../THIRD_PARTY_NOTICES.txt
+          sha256sum Framekeep.html Framekeep.zip > SHA256SUMS.txt
+      - name: Publish tagged build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "Framekeep $GITHUB_REF_NAME · Google Takeout checker" \
+            --notes-file .github/release-notes.md outputs/Framekeep.html outputs/Framekeep.zip outputs/SHA256SUMS.txt

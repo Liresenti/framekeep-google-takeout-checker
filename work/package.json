@@ -1,0 +1,28 @@
+{
+  "name": "framekeep",
+  "version": "1.0.0",
+  "description": "Verify a Google Photos migration offline and extract selected originals from Google Takeout ZIPs.",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test.mjs && python3 fixtures.py && node real.mjs && python3 fixtures.py check"
+  },
+  "keywords": [
+    "google-takeout",
+    "google-photos",
+    "photo-backup",
+    "backup-verification"
+  ],
+  "author": "Framekeep contributors",
+  "license": "MPL-2.0",
+  "type": "module",
+  "dependencies": {
+    "@zip.js/zip.js": "^2.31.1",
+    "hash-wasm": "^4.13.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "lucide-static": "^1.98.0"
+  },
+  "private": true
+}

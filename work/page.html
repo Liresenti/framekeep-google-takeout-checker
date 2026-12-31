@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="description" content="Check a Google Photos backup against Google Takeout ZIP files offline. Find unmatched photos and videos and extract selected originals into one ZIP."><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Framekeep · Offline Google Takeout checker for Google Photos</title><style>/*CSS*/</style></head>
+<body>
+<header><nav><div class="brand"><span class="mark">@[images]</span><i>Framekeep</i></div><div class="space"></div><small class="local">@[shield-check] Runs offline</small><button id="how" class="plain">@[circle-question-mark] How it works</button></nav></header>
+<main>
+<section id="start">
+<div class="hero"><div><small class="eyebrow">GOOGLE TAKEOUT &nbsp; / &nbsp; MIGRATION CHECK</small>
+<h1>Did every photo make it?</h1>
+<p>Compare Takeout ZIPs with your new photo library.<br>Export just the originals you need, even across ZIPs.</p>
+<button class="link" id="demo">@[circle-play] Try a sample library @[arrow-up-right]</button></div>
+<div class="art"><!--ART--></div></div>
+<div class="panel">
+<div class="row"><h2>Compare files</h2><span class="space"></span><button class="plain" id="reset" disabled>@[rotate-ccw] Reset</button></div>
+<div class="inputs">
+<button class="drop" id="zbtn"><span class="index">01</span><span class="tile">@[file-archive]</span><strong>Google Takeout ZIPs</strong><span class="muted" id="zdesc">Select all ZIPs from one export. No need to unzip.</span><span class="choose" id="zlabel">@[plus] Choose ZIPs</span></button>
+<span class="arrow">@[arrow-right]</span>
+<button class="drop" id="dbtn"><span class="index">02</span><span class="tile">@[folder-open]</span><strong>New photo library</strong><span class="muted" id="ddesc">Choose a local folder or a mounted NAS.</span><span class="choose" id="dlabel">@[plus] Choose folder</span></button></div>
+<input type="file" id="zips" accept=".zip" multiple hidden><input type="file" id="dest" webkitdirectory multiple hidden>
+<div class="bottom"><span class="muted">@[lock-keyhole] Read-only scan. No uploads, edits or deletions.</span><button class="primary" id="scan" disabled>Compare @[arrow-right]</button></div>
+</div></section>
+<section id="busy" class="panel" hidden><div class="row"><h2 id="stage">Preparing files</h2><span class="space"></span><button class="plain" id="stop">Cancel</button></div><progress id="progress" value="0" max="1"></progress><div class="row"><span id="now"></span><span class="space"></span><b id="pct"></b></div></section>
+<section id="results" hidden>
+<div class="row title"><div><small class="eyebrow" id="run"></small><h1 id="headline"></h1></div><span class="space"></span><button class="soft" id="again">@[rotate-ccw] Start over</button></div>
+<div class="metrics" id="summary"></div>
+<p id="counts"></p><div id="warnings"></div>
+<div class="panel review"><div class="row"><h2>File details</h2><span class="space"></span><button class="soft" id="csv">@[download] Export CSV</button><button class="primary" id="pack">@[package-plus] Export originals<span id="num"></span></button></div>
+<div class="controls"><select aria-label="Filter by status" id="filter"></select><input id="search" type="search" placeholder="Search by filename or path" aria-label="Search by filename or path"></div>
+<div class="row hint"><label><input id="all" type="checkbox"> Select this page</label><span class="space"></span><span id="selected"></span><button id="bulk" class="plain">Select all filtered</button><button id="none" class="plain">Clear selection</button></div>
+<div id="list"></div><div class="row pager"><span id="total"></span><span class="space"></span><button class="soft" id="prev">Previous</button><button class="soft" id="next">Next</button></div></div>
+<p class="footnote">Keep your backups. Only selected media were checked. Verify archive counts, dates, albums and converted files separately.</p></section>
+<div id="msg" role="status" hidden></div>
+<footer><span>Framekeep &nbsp; 1.0</span><span>SHA-256 matching &nbsp; · &nbsp; Offline edition</span></footer></main>
+<dialog id="guide"><div class="row"><h2>How it works</h2><span class="space"></span><button id="close" class="plain" aria-label="Close">@[x]</button></div>
+<h3>1. Select your files</h3><p>Use desktop Chrome or Edge. Select every independent ZIP from a single Google Takeout export. Check the total against your export email. Next, select the folder containing the migrated originals, including any subfolders. Avoid thumbnail folders. The browser may say “upload” when you grant access. This page only reads local files and works offline. Cloud placeholders may trigger downloads by your operating system.</p>
+<h3>2. Read the results</h3><p>Framekeep groups byte-identical source copies by SHA-256 and checks for a match anywhere in the destination. “Review” includes same-name conflicts and JPEGs that match after ignoring some metadata. Check dates and orientation separately. “Unmatched” means we found no copy by these checks. Edits and conversions can also cause this result.</p>
+<h3>3. Export selected originals</h3><p>Unmatched items are preselected. Open a row to check paths and hashes. Each selected original gets its own folder in a new ZIP with a shared manifest. Check any JSON sidecars manually. Use a new filename for exports over 256 MiB. Extract into an empty folder, review, then import manually and scan again.</p>
+<h3>Keep your backups</h3><p>This checks selected media by extension. It cannot prove that Google exported everything or verify albums, EXIF values, quality or whether files decode. Only unique sidecars under 4 MiB in the same folder with the full filename plus .json or .supplemental-metadata.json qualify. Verify truncated and numbered names manually. Leave this tab open during large scans. Closing it clears the results. Keep reports and exports private because they contain file paths.</p></dialog>
+<script>/*JS*/</script><!--LICENSES--></body></html>
